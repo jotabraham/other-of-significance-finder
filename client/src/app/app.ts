@@ -1,5 +1,6 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { firstValueFrom } from 'rxjs';
 
 @Component({
   imports: [],
@@ -12,11 +13,19 @@ export class App implements OnInit {
 
   protected readonly title = signal('Dating App');
 
-  ngOnInit(): void {
-    this.http.get("https://localhost:5001/api/members").subscribe({
-      next: response => console.warn("RESPONSE", response),
-      error: error => console.warn("ERROR", error),
-      complete: () => {console.warn("COMPLETE")}, // complete automatically unsubs from subscribe
-    });
+  // protected: property available for class and template
+  protected members = signal<any>([]);
+
+  async ngOnInit() {
+    this.members.set(await this.getMembers())
+  }
+
+  async getMembers() {
+    try {
+      return firstValueFrom(this.http.get("https://localhost:5001/api/members"));
+    } catch (error) {
+      console.log(error)
+      throw error;
+    }
   }
 }
