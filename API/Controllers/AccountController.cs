@@ -26,6 +26,7 @@ namespace API.Controllers
                 PasswordSalt = hmac.Key
             };
 
+            // don't need to use 'async' version of 'add' bc we aren't making a call to the DB
             context.Users.Add(user);
             await context.SaveChangesAsync();
 
