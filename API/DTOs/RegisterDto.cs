@@ -1,6 +1,7 @@
 
 using System.ComponentModel.DataAnnotations;
 
+// DTO = "Data Transfer Object" (ViewModel at MCS)
 namespace API.DTOs
 {
     public class RegisterDto
