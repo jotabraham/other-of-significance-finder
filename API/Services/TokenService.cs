@@ -11,7 +11,7 @@ namespace API.Services
   {
     public string CreateToken(AppUser user)
     {
-      var tokenKey = config["tokenKey"] ?? throw new Exception("Cannot get token key");
+      var tokenKey = config["TokenKey"] ?? throw new Exception("Cannot get token key");
       if (tokenKey.Length < 64) throw new Exception("Token key needs to be >= 64 characters");
 
       var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenKey));
