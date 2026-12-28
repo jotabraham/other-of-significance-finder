@@ -1,5 +1,6 @@
 using API.Data;
 using API.Entities;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -15,12 +16,14 @@ namespace API.Controllers
             return Ok(members);
         }
 
+        [Authorize]
         [HttpGet("{id}")] // localhost:5001/api/members/id-here
         public async Task<ActionResult<AppUser>> GetMember(string id)
         {
             var member = await context.Users.FindAsync(id);
 
-            if (member == null) return NotFound();
+            if (member == null)
+                return NotFound();
 
             return Ok(member);
         }
