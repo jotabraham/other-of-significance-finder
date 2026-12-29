@@ -1,6 +1,7 @@
-import { Component } from "@angular/core";
-
+import { Component, inject } from "@angular/core";
 import { FormsModule } from "@angular/forms";
+
+import { AccountService } from "../../core/services/account.service";
 import { Logo } from "../logo/logo";
 
 @Component({
@@ -10,9 +11,13 @@ import { Logo } from "../logo/logo";
   templateUrl: "./nav.html",
 })
 export class Nav {
+  private accountService = inject(AccountService);
+
   protected creds: any = {};
 
   login() {
-    console.warn(this.creds);
+    this.accountService
+      .login(this.creds)
+      .subscribe({ next: (result) => console.warn(result), error: (error) => alert(error) });
   }
 }

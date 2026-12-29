@@ -11,6 +11,11 @@
       "schematics": {
         "@schematics/angular:component": {
           "skipTests": true
+        },
+        "@schematics/angular:service": {
+          "path": "src/core/services",
+          "skipTests": true,
+          "type": "service"
         }
       },
       "root": "",
