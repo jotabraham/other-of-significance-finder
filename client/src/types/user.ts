@@ -1,3 +1,5 @@
+export const USER_LOCAL_STORAGE = "user";
+
 // 'interface' in Angular style guide
 export type User = {
   displayName: string;

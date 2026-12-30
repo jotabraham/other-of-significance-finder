@@ -1,8 +1,9 @@
 import { HttpClient } from "@angular/common/http";
 import { inject, Service, signal } from "@angular/core";
 
-import { User } from "../../types/user";
 import { tap } from "rxjs";
+
+import { User, USER_LOCAL_STORAGE } from "../../types/user";
 
 @Service()
 export class AccountService {
@@ -16,7 +17,7 @@ export class AccountService {
     return this.http.post<User>(this.baseUrl + "account/login", creds).pipe(
       tap((user) => {
         if (user) {
-          localStorage.setItem("user", JSON.stringify(user));
+          localStorage.setItem(USER_LOCAL_STORAGE, JSON.stringify(user));
           this.currentUser.set(user);
         }
       }),
@@ -24,7 +25,7 @@ export class AccountService {
   }
 
   logout() {
-    localStorage.removeItem("user");
+    localStorage.removeItem(USER_LOCAL_STORAGE);
     this.currentUser.set(null);
   }
 }
