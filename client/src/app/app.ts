@@ -3,11 +3,12 @@ import { HttpClient } from "@angular/common/http";
 import { firstValueFrom } from "rxjs";
 
 import { AccountService } from "../core/services/account.service";
+import { Home } from "../features/home/home";
 import { Nav } from "../layout/nav/nav";
 import { User, USER_LOCAL_STORAGE } from "../types/user";
 
 @Component({
-  imports: [Nav],
+  imports: [Nav, Home],
   selector: "app-root",
   styleUrl: "./app.css",
   templateUrl: "./app.html",
