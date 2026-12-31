@@ -1,7 +1,8 @@
 import { Component, signal } from "@angular/core";
+import { Logo } from "../../layout/logo/logo";
 
 @Component({
-  imports: [],
+  imports: [Logo],
   selector: "app-home",
   styleUrl: "./home.css",
   templateUrl: "./home.html",
