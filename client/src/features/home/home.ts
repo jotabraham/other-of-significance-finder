@@ -1,6 +1,8 @@
-import { Component, signal } from "@angular/core";
+import { Component, Input, signal } from "@angular/core";
+
 import { Logo } from "../../layout/logo/logo";
 import { Register } from "../account/register/register";
+import { User } from "../../types/user";
 
 @Component({
   imports: [Logo, Register],
@@ -9,6 +11,8 @@ import { Register } from "../account/register/register";
   templateUrl: "./home.html",
 })
 export class Home {
+  @Input({ required: true }) membersFromApp: User[] = [];
+
   protected registerMode = signal(false);
 
   showRegister() {
