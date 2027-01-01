@@ -15,7 +15,7 @@ export class Home {
 
   protected registerMode = signal(false);
 
-  showRegister() {
-    this.registerMode.set(true);
+  showRegister(show: boolean) {
+    this.registerMode.set(show);
   }
 }

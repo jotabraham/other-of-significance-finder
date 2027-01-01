@@ -1,4 +1,4 @@
-import { Component, input } from "@angular/core";
+import { Component, input, output } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 
 import { RegisterCreds, User } from "../../../types/user";
@@ -12,9 +12,10 @@ import { RegisterCreds, User } from "../../../types/user";
 export class Register {
   protected creds = {} as RegisterCreds;
   membersFromHome = input.required<User[]>();
+  cancelRegister = output<boolean>();
 
   cancel() {
-    console.warn("CANCELLED");
+    this.cancelRegister.emit(false);
   }
 
   register() {
